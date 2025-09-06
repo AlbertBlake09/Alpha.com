@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отряд Альфа - Alpha.com</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c0c2e 0%, #1a1a40 100%);
+            color: #e0e0ff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 40px;
+        }
+        
+        /* Фальшивая браузерная строка */
+        .fake-browser-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #f1f1f1;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .fake-browser-buttons {
+            display: flex;
+            margin-right: 10px;
+        }
+        
+        .fake-browser-button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+        
+        .fake-browser-button.close {
+            background-color: #ff5f56;
+        }
+        
+        .fake-browser-button.minimize {
+            background-color: #ffbd2e;
+        }
+        
+        .fake-browser-button.maximize {
+            background-color: #27c93f;
+        }
+        
+        .fake-browser-url {
+            flex: 1;
+            background: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 14px;
+            color: #333;
+            display: flex;
+            align-items: center;
+        }
+        
+        .fake-browser-url i {
+            margin-right: 8px;
+            color: #4d4dff;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid #4d4dff;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 32px;
+            color: #4d4dff;
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(77, 77, 255, 0.5);
+        }
+        
+        .logo-address {
+            font-size: 14px;
+            color: #a0a0ff;
+            margin-top: 5px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: #c0c0ff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 18px;
+        }
+        
+        nav a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 60px 0;
+            background: rgba(0, 0, 40, 0.5);
+            border-radius: 15px;
+            margin-bottom: 40px;
+            border: 1px solid #4d4dff;
+            box-shadow: 0 0 20px rgba(77, 77, 255, 0.3);
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(77, 77, 255, 0.8);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: #c0c0ff;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #4d4dff 0%, #2d2db8 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(77, 77, 255, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(77, 77, 255, 0.6);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #ff4d4d 0%, #b82d2d 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 77, 0.4);
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 77, 77, 0.6);
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .card {
+            background: rgba(20, 20, 60, 0.7);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid #4d4dff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card h2 {
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-size: 24px;
+            border-bottom: 2px solid #4d4dff;
+            padding-bottom: 10px;
+        }
+        
+        .card p {
+            color: #c0c0ff;
+            margin-bottom: 15px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 2px solid #4d4dff;
+            color: #a0a0ff;
+        }
+        
+        .stormtrooper {
+            position: absolute;
+            right: 50px;
+            bottom: 50px;
+            font-size: 150px;
+            color: rgba(255, 255, 255, 0.1);
+            transform: rotate(10deg);
+            z-index: -1;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .stormtrooper {
+                display: none;
+            }
+            
+            .fake-browser-url {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Фальшивая браузерная строка -->
+    <div class="fake-browser-bar">
+        <div class="fake-browser-buttons">
+            <div class="fake-browser-button close"></div>
+            <div class="fake-browser-button minimize"></div>
+            <div class="fake-browser-button maximize"></div>
+        </div>
+        <div class="fake-browser-url">
+            <i class="fas fa-lock"></i>
+            <span>https://Alpha.com</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-jedi"></i></div>
+                <div>
+                    <div class="logo-text">ОТРЯД АЛЬФА</div>
+                    <div class="logo-address">Alpha.com</div>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> Состав</a></li>
+                    <li><a href="#"><i class="fas fa-tasks"></i> Задачи</a></li>
+                    <li><a href="#"><i class="fas fa-info-circle"></i> О нас</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <section class="hero">
+            <h1>ЭЛИТНЫЙ ОТРЯД АЛЬФА</h1>
+            <p>Специальное подразделение для выполнения самых опасных миссий в Галактике</p>
+            
+            <div class="buttons">
+                <button class="btn btn-primary">
+                    <i class="fas fa-file-alt"></i> Формы
+                </button>
+                <button class="btn btn-secondary">
+                    <i class="fas fa-scroll"></i> Постановление
+                </button>
+            </div>
+        </section>
+        
+        <section class="content">
+            <div class="card">
+                <h2>ОТРЯД АЛЬФА</h2>
+                <p>Отряд "Альфа" - элитное подразделение клонов-коммандос, созданное для выполнения самых сложных и секретных миссий в период Войн клонов.</p>
+                <p>Наши бойцы проходят усиленную подготовку и оснащены самым современным оружием и оборудованием, доступным в Республике.</p>
+                <p>Каждый член отряда обладает исключительными боевыми навыками, стратегическим мышлением и способностью действовать в автономном режиме.</p>
+            </div>
+            
+            <div class="card">
+                <h2>ОСНОВНЫЕ ЗАДАЧИ</h2>
+                <p><i class="fas fa-crosshairs"></i> Спецоперации behind enemy lines</p>
+                <p><i class="fas fa-user-secret"></i> Ликвидация ключевых целей сепаратистов</p>
+                <p><i class="fas fa-shield-alt"></i> Охрана высокопоставленных лиц Республики</p>
+                <p><i class="fas fa-database"></i> Добыча разведывательных данных</p>
+                <p><i class="fas fa-star-of-life"></i> Спасение военнопленных и заложников</p>
+            </div>
+        </section>
+        
+        <div class="stormtrooper">
+            <i class="fas fa-helmet-battle"></i>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Официальный ресурс отряда "Альфа" | Alpha.com</p>
+        <p>© 2023 Галактическая Республика. Все права защищены.</p>
+    </footer>
+
+    <script>
+        // Добавляем функциональность кнопкам
+        document.querySelector('.btn-primary').addEventListener('click', function() {
+            alert('Доступ к формам отряда Альфа предоставлен. Требуется авторизация.');
+        });
+        
+        document.querySelector('.btn-secondary').addEventListener('click', function() {
+            alert('Загружаются постановления и указы для отряда Альфа...');
+        });
+        
+        // Добавляем эффект параллакса для фона
+        document.addEventListener('mousemove', function(e) {
+            const moveX = (e.clientX - window.innerWidth / 2) / 25;
+            const moveY = (e.clientY - window.innerHeight / 2) / 25;
+            
+            document.body.style.backgroundPosition = `${moveX}px ${moveY}px`;
+        });
+    </script>
+</body>
+</html>
